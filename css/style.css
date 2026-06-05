@@ -1007,9 +1007,12 @@ body {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
-  .conjunto-grid { grid-template-columns: 1fr; }
+  .conjunto-grid { grid-template-columns: 1fr 1fr; }
   .ad-grid { grid-template-columns: 1fr; }
   .diag-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .conjunto-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
   .nav-links { display: none; }
@@ -1028,6 +1031,7 @@ body {
   .demo-grid { grid-template-columns: 1fr; }
   .grid-2 { grid-template-columns: 1fr; }
   .hero-logo { text-align: center; }
+  .hero-badge { font-size: 0.62rem; padding: 5px 12px; }
   .hero-meta {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1036,6 +1040,7 @@ body {
   .hero-meta-item { padding: 14px 16px; min-width: 0; }
   .hero-meta-value { font-size: 1.7rem; min-width: 0; }
   .chart-wrapper { height: 240px; }
+  .chart-container { padding: var(--md); }
   /* Meta minimal — mobile */
   .mm-stats {
     grid-template-columns: 1fr;
@@ -1052,18 +1057,33 @@ body {
   /* Diag section — mobile */
   .diag-section-wrapper { padding: var(--2xl) var(--md); }
   .diag-cards { grid-template-columns: 1fr 1fr; }
+  /* Conjunto grid - 1 col on tablet */
+  .conjunto-grid { grid-template-columns: 1fr; }
+  /* Ad grid */
+  .ad-grid { grid-template-columns: 1fr; }
+  /* Section title smaller */
+  .section-title { font-size: clamp(1.5rem, 6vw, 2.2rem); }
 }
 @media (max-width: 600px) {
   .diag-cards { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
-  .kpi-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
   .chart-wrapper { height: 200px; }
   .hero-meta-item { padding: 12px 14px; }
-  .hero-meta-value { font-size: 1.5rem; }
-  .hero-meta-label { font-size: 0.60rem; }
+  .hero-meta-value { font-size: 1.4rem; }
+  .hero-meta-label { font-size: 0.58rem; }
   .mm-track-labels { flex-direction: column; align-items: center; gap: 4px; }
   .diag-cards { grid-template-columns: 1fr; }
+  .chart-container { padding: 12px; }
+  .ad-body { padding: var(--md); }
+  .seg-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 360px) {
+  .kpi-grid { grid-template-columns: 1fr; }
+  .hero-meta { grid-template-columns: 1fr 1fr; }
+  .hero-meta-value { font-size: 1.2rem; }
+  .resumo-grid { grid-template-columns: 1fr; }
 }
 
 /* ===== PRINT ===== */

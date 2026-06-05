@@ -30,7 +30,7 @@
     .two-charts { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem; }
     @media(max-width:700px){ .two-charts{grid-template-columns:1fr;} }
     /* ── Meta campaign table ── */
-    .meta-table { width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:1rem; }
+    .meta-table { width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:1rem; min-width:480px; }
     .meta-table th { text-align:left; padding:9px 12px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#888; border-bottom:2px solid #E8E8E8; }
     .meta-table td { padding:10px 12px; border-bottom:1px solid #F2F2F2; color:#444; }
     .meta-table tr:last-child td { border-bottom:none; }
@@ -48,14 +48,14 @@
     .seg-item .si-val { font-size:1.05rem; font-weight:800; color:#111; }
     .seg-item .si-key { font-size:0.62rem; font-weight:600; color:#999; text-transform:uppercase; letter-spacing:0.06em; }
     /* ── Full creatives table ── */
-    .full-table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:1rem; }
+    .full-table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:1rem; min-width:560px; }
     .full-table th { text-align:right; padding:8px 10px; font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#888; border-bottom:2px solid #E8E8E8; white-space:nowrap; }
     .full-table th:first-child { text-align:left; }
     .full-table td { padding:8px 10px; border-bottom:1px solid #F2F2F2; text-align:right; color:#555; white-space:nowrap; }
     .full-table td:first-child { text-align:left; font-weight:600; color:#333; max-width:180px; white-space:normal; word-break:break-word; }
     .full-table tr.highlight td { background:rgba(26,60,255,0.03); }
     /* ── Comparativo table ── */
-    .comp-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    .comp-table { width:100%; border-collapse:collapse; font-size:0.9rem; min-width:420px; }
     .comp-table th { text-align:right; padding:12px 16px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#888; border-bottom:2px solid #E8E8E8; }
     .comp-table th:first-child { text-align:left; }
     .comp-table td { padding:12px 16px; border-bottom:1px solid #F2F2F2; text-align:right; color:#555; }
@@ -72,6 +72,22 @@
     /* ── Google demo section ── */
     .demo-two { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:1.5rem; }
     @media(max-width:700px){ .demo-two{grid-template-columns:1fr;} }
+    /* ── Table scroll wrappers ── */
+    .table-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    /* ── Responsive patches ── */
+    @media(max-width:600px){
+      .two-charts{grid-template-columns:1fr!important;}
+      .funnel-wrap{flex-direction:column;}
+      .funnel-step:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%);}
+      .resumo-card{padding:1rem 1.25rem;}
+      .rc-value{font-size:1.3rem;}
+      .seg-metrics{grid-template-columns:1fr 1fr;}
+    }
+    @media(max-width:480px){
+      .seg-grid{grid-template-columns:1fr!important;}
+      .comp-table th,.comp-table td{padding:9px 10px;font-size:0.82rem;}
+      .full-table th,.full-table td{padding:6px 8px;}
+    }
   </style>
 </head>
 <body>
@@ -442,7 +458,7 @@
       </div>
       <div class="chart-wrapper" style="height:240px"><canvas id="chartMetaObjetivo"></canvas></div>
     </div>
-    <div style="display:flex;flex-direction:column;justify-content:center;">
+    <div style="display:flex;flex-direction:column;justify-content:center;overflow-x:auto;-webkit-overflow-scrolling:touch;">
       <table class="meta-table">
         <thead>
           <tr>
@@ -587,8 +603,8 @@
 
   <div class="chart-container fade-in" style="margin-top:var(--lg)">
     <div class="chart-title" style="margin-bottom:var(--md)">Detalhamento por Faixa Etária</div>
-    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-      <table style="width:100%;min-width:380px;border-collapse:collapse;font-size:0.88rem">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:0.5rem;">
+      <table style="width:100%;min-width:340px;border-collapse:collapse;font-size:0.88rem">
         <thead><tr>
           <th style="text-align:left;padding:10px 12px;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#888;border-bottom:1px solid #E0E0E0">Faixa Etária</th>
           <th style="text-align:right;padding:10px 12px;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#888;border-bottom:1px solid #E0E0E0">Investimento</th>
@@ -691,8 +707,9 @@
   </div>
 
   <!-- Tabela completa 13 criativos -->
-  <div class="chart-container fade-in" style="margin-top:var(--lg);overflow-x:auto;">
+  <div class="chart-container fade-in" style="margin-top:var(--lg);">
     <div class="chart-title" style="margin-bottom:var(--md)">Todos os Criativos — Resultados Consolidados</div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
     <table class="full-table">
       <thead><tr>
         <th>Criativo</th>
@@ -720,6 +737,7 @@
       </tbody>
     </table>
     <p style="font-size:0.72rem;color:#aaa;margin-top:0.75rem;">*Acolhimento EI com volume muito baixo — taxa não representativa. · Taxa de Interação = Engajamentos ÷ Impressões × 100</p>
+    </div>
   </div>
 
   <div class="insight-box teal fade-in" style="margin-top:var(--lg)">
@@ -734,7 +752,8 @@
   <h2 class="section-title fade-in">Evolução Mai × Mai</h2>
   <p class="section-subtitle fade-in">Comparativo direto Maio 2025 vs Maio 2026. Evolução de volume com ganho expressivo de eficiência: leads quase dobraram (+98%), CPA caiu 60,7% e taxa de conversão cresceu 81,1%.</p>
 
-  <div class="chart-container fade-in" style="margin-top:1.5rem;overflow-x:auto;">
+  <div class="chart-container fade-in" style="margin-top:1.5rem;">
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
     <table class="comp-table">
       <thead><tr>
         <th>Métrica</th>
@@ -753,6 +772,7 @@
         <tr><td>Confirmações /obrigado</td><td class="td-val">153</td><td class="td-val">212</td><td style="text-align:right;font-weight:700;color:#17A697;">▲ 38,6%</td></tr>
       </tbody>
     </table>
+    </div>
   </div>
 </section>
 
