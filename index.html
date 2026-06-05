@@ -3,643 +3,867 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Relatório Final PROVAX — Reconhecimento Alagoinhas | Abr–Mai 2026</title>
+  <title>Relatório de Performance · Villa Global Education · Maio 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Resumo Consolidado ── */
+    .resumo-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1.5rem; }
+    @media(max-width:900px){ .resumo-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:560px){ .resumo-grid{grid-template-columns:1fr;} }
+    .resumo-card { background:#fff; border-radius:14px; padding:1.25rem 1.5rem; border:1px solid rgba(0,0,0,0.07); box-shadow:0 2px 8px rgba(0,0,0,0.06); position:relative; overflow:hidden; }
+    .resumo-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,#1A3CFF,#17A697); border-radius:14px 14px 0 0; }
+    .rc-label { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#888; margin-bottom:0.5rem; }
+    .rc-value { font-size:1.55rem; font-weight:800; color:#111; line-height:1.1; margin-bottom:0.5rem; }
+    .rc-tag { display:inline-flex; align-items:center; gap:4px; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:100px; }
+    .rc-tag.up { background:rgba(23,166,151,0.1); color:#17A697; }
+    .rc-tag.down { background:rgba(220,50,50,0.08); color:#d63232; }
+    .rc-tag.neutral { background:rgba(100,100,100,0.08); color:#666; }
+    .rc-vs { font-size:0.7rem; color:#999; margin-top:0.35rem; }
+    /* ── Comparison KPI cards ── */
+    .kpi-card .kpi-var { font-size:0.7rem; font-weight:700; margin-top:0.25rem; display:flex; align-items:center; gap:4px; }
+    .kpi-card .kpi-var.up { color:#17A697; }
+    .kpi-card .kpi-var.down { color:#d63232; }
+    /* ── Two-chart grid ── */
+    .two-charts { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.5rem; }
+    @media(max-width:700px){ .two-charts{grid-template-columns:1fr;} }
+    /* ── Meta campaign table ── */
+    .meta-table { width:100%; border-collapse:collapse; font-size:0.86rem; margin-top:1rem; }
+    .meta-table th { text-align:left; padding:9px 12px; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#888; border-bottom:2px solid #E8E8E8; }
+    .meta-table td { padding:10px 12px; border-bottom:1px solid #F2F2F2; color:#444; }
+    .meta-table tr:last-child td { border-bottom:none; }
+    .meta-table .td-val { font-weight:700; color:#111; }
+    .status-badge { font-size:0.65rem; font-weight:700; padding:2px 8px; border-radius:100px; }
+    .status-badge.ativo { background:rgba(23,166,151,0.12); color:#17A697; }
+    /* ── Segment cards ── */
+    .seg-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1.25rem; }
+    @media(max-width:900px){ .seg-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:560px){ .seg-grid{grid-template-columns:1fr;} }
+    .seg-card { background:#fff; border-radius:12px; padding:1.1rem 1.25rem; border:1px solid rgba(0,0,0,0.07); }
+    .seg-tag { font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#1A3CFF; margin-bottom:0.35rem; }
+    .seg-title { font-size:0.95rem; font-weight:700; color:#111; margin-bottom:0.75rem; line-height:1.3; }
+    .seg-metrics { display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; }
+    .seg-item .si-val { font-size:1.05rem; font-weight:800; color:#111; }
+    .seg-item .si-key { font-size:0.62rem; font-weight:600; color:#999; text-transform:uppercase; letter-spacing:0.06em; }
+    /* ── Full creatives table ── */
+    .full-table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:1rem; }
+    .full-table th { text-align:right; padding:8px 10px; font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#888; border-bottom:2px solid #E8E8E8; white-space:nowrap; }
+    .full-table th:first-child { text-align:left; }
+    .full-table td { padding:8px 10px; border-bottom:1px solid #F2F2F2; text-align:right; color:#555; white-space:nowrap; }
+    .full-table td:first-child { text-align:left; font-weight:600; color:#333; max-width:180px; white-space:normal; word-break:break-word; }
+    .full-table tr.highlight td { background:rgba(26,60,255,0.03); }
+    /* ── Comparativo table ── */
+    .comp-table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+    .comp-table th { text-align:right; padding:12px 16px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#888; border-bottom:2px solid #E8E8E8; }
+    .comp-table th:first-child { text-align:left; }
+    .comp-table td { padding:12px 16px; border-bottom:1px solid #F2F2F2; text-align:right; color:#555; }
+    .comp-table td:first-child { text-align:left; font-weight:600; color:#333; }
+    .comp-table td.empty { color:#DDD; font-style:italic; }
+    /* ── Funnel visual ── */
+    .funnel-wrap { display:flex; align-items:stretch; gap:0; margin:1.5rem 0; }
+    .funnel-step { flex:1; background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:12px; padding:1.25rem 1rem; text-align:center; position:relative; }
+    .funnel-step:not(:last-child)::after { content:'→'; position:absolute; right:-18px; top:50%; transform:translateY(-50%); font-size:1.2rem; color:#BCC; z-index:2; }
+    .funnel-val { font-size:1.6rem; font-weight:800; color:#111; }
+    .funnel-lbl { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#999; margin-top:0.25rem; }
+    .funnel-sub { font-size:0.75rem; color:#17A697; font-weight:600; margin-top:0.25rem; }
+    @media(max-width:600px){ .funnel-wrap{flex-direction:column;} .funnel-step:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-18px;transform:translateX(-50%);} }
+    /* ── Google demo section ── */
+    .demo-two { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:1.5rem; }
+    @media(max-width:700px){ .demo-two{grid-template-columns:1fr;} }
+  </style>
 </head>
 <body>
 
-<!-- ===== NAV ===== -->
 <nav class="nav" id="nav">
-  <div class="nav-logo">
-    <img src="assets/logo-esquina.png" alt="Esquina" />
-  </div>
+  <div class="nav-logo"><img src="assets/logo-esquina.png" alt="Esquina" /></div>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#meta">Meta</a></li>
-    <li><a href="#kpis">KPIs</a></li>
-    <li><a href="#conjuntos">Conjuntos</a></li>
+    <li><a href="#resumo">Resumo</a></li>
+    <li><a href="#kpis">Google Ads</a></li>
+    <li><a href="#meta-ads">Meta Ads</a></li>
     <li><a href="#anuncios">Criativos</a></li>
-    <li><a href="#demografia">Público</a></li>
+    <li><a href="#comparativo">Comparativo</a></li>
     <li><a href="#diagnostico">Diagnóstico</a></li>
   </ul>
   <div class="nav-right">
-    <button class="btn-export" onclick="window.print()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-      Exportar PDF
-    </button>
     <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
   </div>
 </nav>
 
 <!-- ===== HERO ===== -->
-<section class="hero" id="hero">
-  <video class="hero-video" autoplay muted loop playsinline>
-    <source src="assets/video_header.mp4" type="video/mp4" />
+<section class="hero" id="hero" style="overflow:hidden;">
+  <video class="hero-video" autoplay muted loop playsinline style="transform:scale(1.25);object-fit:cover;">
+    <source src="assets/videoheadervilla.mp4" type="video/mp4" />
   </video>
   <div class="hero-overlay"></div>
-
   <div class="hero-content">
     <div class="hero-logo fade-in">
       <div class="logo-circle">
-        <img src="assets/PROVAXLOGO.jpg" alt="PROVAX" />
+        <img src="assets/logovilla.jpg" alt="Villa Global Education" />
       </div>
     </div>
-
     <div class="hero-badge fade-in">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
-      Relatório Consolidado &middot; PI 61935 &middot; PROVAX
+      Relatório de Performance &middot; Maio 2026 &middot; Villa Global Education
     </div>
-
     <h1 class="hero-title fade-in">
       Campanha<br/>
-      <span class="accent-light" style="background: linear-gradient(135deg, #4A6AFF 0%, #17A697 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">INAUGURAÇÃO<br/>PROVAX</span>
+      <span class="accent-light" style="background:linear-gradient(135deg,#4A6AFF 0%,#17A697 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Always On<br/>Maio 2026</span>
     </h1>
-
-    <p class="hero-subtitle fade-in" style="font-size:clamp(1.25rem, 2.8vw, 1.75rem); font-weight:800; line-height:1.45; max-width:680px; margin-bottom: 0.75rem; color:#FFFFFF; letter-spacing:-0.01em">
-      Em 30 dias, a PROVAX chegou à tela de <span style="color:#17A697">402 mil pessoas</span> — e a campanha <span style="color:#4A6AFF">superou a meta de impressões contratada</span>.
+    <p class="hero-subtitle fade-in" style="font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:800;line-height:1.45;max-width:680px;margin-bottom:0.75rem;color:#FFF;letter-spacing:-0.01em">
+      Google Ads e Meta Ads juntos registraram mais de <span style="color:#17A697">419 mil impressões</span> e geraram <span style="color:#4A6AFF">197 conversões</span> com taxa de 4,78% na LP.
     </p>
-    <p class="hero-subtitle fade-in" style="font-size:0.95rem; font-weight:400; opacity:0.82; max-width:580px; line-height:1.7">
-      A campanha chegou ao fim com a missão completa. Durante um mês, a PROVAX esteve presente nas redes sociais da população de Alagoinhas e cidades vizinhas. 2 milhões de impressões depois, a comunicação da PROVAX ganhou uma escala que não existia antes. Não foi só mídia. Foi presença.
+    <p class="hero-subtitle fade-in" style="font-size:0.92rem;font-weight:400;opacity:0.82;max-width:560px;line-height:1.7">
+      Maio consolidou a estratégia integrada: Google como motor de conversões diretas, Meta como construtor de audiência com 123 mil contas únicas.
     </p>
-
     <div class="hero-meta fade-in">
       <div class="hero-meta-item">
-        <span class="hero-meta-value">
-          <span class="count-up" data-target="2026246" data-format="compact">0</span>
-        </span>
-        <span class="hero-meta-label">Impressões</span>
+        <span class="hero-meta-value"><span class="count-up" data-target="122985" data-format="compact">0</span></span>
+        <span class="hero-meta-label">Alcance Meta</span>
       </div>
       <div class="hero-meta-item">
-        <span class="hero-meta-value">
-          <span class="count-up" data-target="401610" data-format="compact">0</span>
-        </span>
-        <span class="hero-meta-label">Contas Alcançadas</span>
+        <span class="hero-meta-value"><span class="count-up" data-target="419378" data-format="compact">0</span></span>
+        <span class="hero-meta-label">Impressões Totais</span>
       </div>
       <div class="hero-meta-item">
-        <span class="hero-meta-value">
-          <span class="count-up" data-target="2639" data-format="standard">0</span>
-        </span>
-        <span class="hero-meta-label">Cliques</span>
+        <span class="hero-meta-value"><span class="count-up" data-target="7913" data-format="standard">0</span></span>
+        <span class="hero-meta-label">Cliques Totais</span>
       </div>
       <div class="hero-meta-item">
-        <span class="hero-meta-value">
-          <span class="count-up" data-target="6326" data-format="standard">0</span>
-        </span>
-        <span class="hero-meta-label">Engajamentos</span>
+        <span class="hero-meta-value">R$&nbsp;<span class="count-up" data-target="8685" data-format="standard">0</span></span>
+        <span class="hero-meta-label">Investimento Total</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== META DA CAMPANHA ===== -->
-<div class="meta-section-wrapper" id="meta">
-  <div class="meta-section section">
+<!-- ===== RESUMO CONSOLIDADO ===== -->
+<section class="section" id="resumo">
+  <span class="section-label">Dashboard Executivo</span>
+  <h2 class="section-title fade-in">Resumo Consolidado</h2>
+  <p class="section-subtitle fade-in">Google Ads + Meta Ads &middot; Maio 2026 &middot; Comparativo vs Abril 2026</p>
 
-    <span class="section-label teal">Meta da Campanha</span>
-    <h2 class="section-title fade-in">Resultado Final de Impressões</h2>
-    <p class="section-subtitle fade-in">A campanha foi encerrada em 26 de maio com a meta superada. As entregas foram consistentes ao longo de todo o período de veiculação.</p>
-
-    <div class="mm-wrap fade-in">
-
-      <div class="mm-stats">
-        <div class="mm-stat-side">
-          <span class="mm-side-val">2.026.246</span>
-          <span class="mm-side-key">Impressões entregues</span>
-        </div>
-
-        <div class="mm-center">
-          <span class="mm-pct">
-            <span class="count-up" data-target="101.3" data-decimals="1" data-format="standard">0</span><span class="mm-pct-sym">%</span>
-          </span>
-          <span class="mm-pct-label">da meta concluída</span>
-          <span class="mm-status">&#10003;&nbsp;Campanha encerrada</span>
-        </div>
-
-        <div class="mm-stat-side end">
-          <span class="mm-side-val muted">2.000.000</span>
-          <span class="mm-side-key">Meta total de impressões</span>
-        </div>
-      </div>
-
-      <div class="mm-track-wrap">
-        <div class="mm-track">
-          <div class="mm-fill" style="width:0%"></div>
-          <div class="mm-dot" style="left:0%"></div>
-        </div>
-        <div class="mm-track-labels">
-          <span>26 abr · Início</span>
-          <span class="mm-remain" style="color:#17A697;font-weight:700">+26.246 acima da meta ✓</span>
-        </div>
-      </div>
-
+  <div class="resumo-grid fade-in">
+    <div class="resumo-card">
+      <div class="rc-label">Investimento Total</div>
+      <div class="rc-value">R$ 8.685,70</div>
+      <span class="rc-tag neutral">▼ 14,2%</span>
+      <div class="rc-vs">vs R$ 10.127,02 em Abril</div>
     </div>
-
-    <div class="meta-insight fade-in">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#17A697;flex-shrink:0">
-        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-      </svg>
-      <span>A PROVAX encerrou a campanha com <strong>101,3% da meta atingida</strong> — 26.246 impressões a mais do que o contratado, demonstrando eficiência na gestão da verba e consistência na entrega ao longo de todo o mês.</span>
+    <div class="resumo-card">
+      <div class="rc-label">Impressões Totais</div>
+      <div class="rc-value">419.378</div>
+      <span class="rc-tag neutral">▼ 2,1%</span>
+      <div class="rc-vs">vs 428.154 em Abril</div>
     </div>
-
+    <div class="resumo-card">
+      <div class="rc-label">Cliques Totais</div>
+      <div class="rc-value">7.913</div>
+      <span class="rc-tag up">▲ 11,2%</span>
+      <div class="rc-vs">vs 7.118 em Abril</div>
+    </div>
+    <div class="resumo-card">
+      <div class="rc-label">Visitas LP /matrícula</div>
+      <div class="rc-value">4.688</div>
+      <span class="rc-tag down">▼ 12,4%</span>
+      <div class="rc-vs">vs 5.352 em Abril</div>
+    </div>
+    <div class="resumo-card">
+      <div class="rc-label">Leads Totais</div>
+      <div class="rc-value">197</div>
+      <span class="rc-tag down">▼ 28,6%</span>
+      <div class="rc-vs">vs 276 em Abril (Google Ads)</div>
+    </div>
+    <div class="resumo-card">
+      <div class="rc-label">CPA Médio</div>
+      <div class="rc-value">R$ 28,74</div>
+      <span class="rc-tag up">▼ 21,7%</span>
+      <div class="rc-vs">vs R$ 36,69 em Abril ✓ eficiência</div>
+    </div>
+    <div class="resumo-card">
+      <div class="rc-label">Taxa de Conversão LP</div>
+      <div class="rc-value">4,78%</div>
+      <span class="rc-tag up">▲ 7,4%</span>
+      <div class="rc-vs">vs 4,45% em Abril &middot; Top 10%</div>
+    </div>
+    <div class="resumo-card">
+      <div class="rc-label">Confirmações /obrigado</div>
+      <div class="rc-value">212</div>
+      <span class="rc-tag down">▼ 10,9%</span>
+      <div class="rc-vs">vs 238 em Abril</div>
+    </div>
   </div>
-</div>
 
-<!-- ===== KPIs PRINCIPAIS ===== -->
+  <div class="grid-2 fade-in" style="margin-top:var(--lg)">
+    <div class="insight-box teal">
+      <div class="insight-label">CPA 21,7% mais eficiente</div>
+      <div class="insight-text">Mesmo com volume menor, o custo por conversão caiu de <strong>R$ 36,69 para R$ 28,74</strong> — mostrando que a campanha está mais eficiente na geração de resultados pelo mesmo investimento.</div>
+    </div>
+    <div class="insight-box" style="border-left-color:var(--px-purple);background:rgba(91,44,111,0.05)">
+      <div class="insight-label" style="color:var(--px-purple)">Cliques 14,1% acima de Abril</div>
+      <div class="insight-text">O aumento em cliques com redução de investimento reflete <strong>maior eficiência nas segmentações</strong> e qualidade dos criativos entregues em maio comparado ao mês anterior.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GOOGLE ADS — KPIs ===== -->
 <section class="section" id="kpis">
-  <span class="section-label">Métricas Consolidadas</span>
-  <h2 class="section-title fade-in">KPIs Principais</h2>
-  <p class="section-subtitle fade-in">Visão geral da performance da campanha <em>PROVAX em Alagoinhas</em> no período de 26/04 a 26/05/2026.</p>
+  <span class="section-label">Google Ads</span>
+  <h2 class="section-title fade-in">Resumo Executivo — Google Ads</h2>
+  <p class="section-subtitle fade-in">Performance consolidada do Google Ads em maio de 2026. Comparativo direto com o mês de abril.</p>
 
   <div class="kpi-grid">
     <div class="kpi-card teal fade-in">
+      <div class="kpi-label">Investimento</div>
+      <div class="kpi-value">R$ 5.661</div>
+      <div class="kpi-sub">65% do orçamento total</div>
+      <div class="kpi-var neutral" style="font-size:0.7rem;color:#999;margin-top:0.25rem;">▼ 3,2% vs Abril (R$ 5.845)</div>
+    </div>
+    <div class="kpi-card purple fade-in">
       <div class="kpi-label">Impressões</div>
-      <div class="kpi-value">
-        <span class="count-up" data-target="2026246" data-format="compact">0</span>
-      </div>
-      <div class="kpi-sub">Total de veiculações entregues</div>
+      <div class="kpi-value"><span class="count-up" data-target="40758" data-format="standard">0</span></div>
+      <div class="kpi-sub">Exibições dos anúncios</div>
+      <div class="kpi-var" style="font-size:0.7rem;color:#17A697;margin-top:0.25rem;">▲ 8,7% vs Abril (37.499)</div>
     </div>
-
-    <div class="kpi-card purple fade-in">
-      <div class="kpi-label">Alcance</div>
-      <div class="kpi-value">
-        <span class="count-up" data-target="401610" data-format="compact">0</span>
-      </div>
-      <div class="kpi-sub">Contas únicas alcançadas</div>
-    </div>
-
     <div class="kpi-card fade-in">
-      <div class="kpi-label">Frequência</div>
-      <div class="kpi-value">5,01</div>
-      <div class="kpi-sub">Média de exposições por pessoa</div>
+      <div class="kpi-label">Interações</div>
+      <div class="kpi-value"><span class="count-up" data-target="5019" data-format="standard">0</span></div>
+      <div class="kpi-sub">Cliques nos anúncios</div>
+      <div class="kpi-var" style="font-size:0.7rem;color:#d63232;margin-top:0.25rem;">▼ 7,0% vs Abril (5.394)</div>
     </div>
-
     <div class="kpi-card fade-in">
-      <div class="kpi-label">Cliques no Link</div>
-      <div class="kpi-value">
-        <span class="count-up" data-target="2639" data-format="standard">0</span>
-      </div>
-      <div class="kpi-sub">CTR médio: <strong>0,13%</strong></div>
+      <div class="kpi-label">Taxa de Interação</div>
+      <div class="kpi-value">12,31%</div>
+      <div class="kpi-sub">CTR médio dos anúncios</div>
+      <div class="kpi-var" style="font-size:0.7rem;color:#d63232;margin-top:0.25rem;">▼ 14,4% vs Abril (14,38%)</div>
     </div>
-
     <div class="kpi-card teal fade-in">
-      <div class="kpi-label">Visitas ao Perfil IG</div>
-      <div class="kpi-value">
-        <span class="count-up" data-target="2347" data-format="standard">0</span>
-      </div>
-      <div class="kpi-sub">Novos visitantes no Instagram PROVAX</div>
+      <div class="kpi-label">Conversões</div>
+      <div class="kpi-value"><span class="count-up" data-target="197" data-format="standard">0</span></div>
+      <div class="kpi-sub">Matrículas iniciadas na LP</div>
+      <div class="kpi-var" style="font-size:0.7rem;color:#d63232;margin-top:0.25rem;">▼ 15,5% vs Abril (233)</div>
     </div>
-
     <div class="kpi-card purple fade-in">
-      <div class="kpi-label">Engajamentos</div>
-      <div class="kpi-value">
-        <span class="count-up" data-target="6326" data-format="standard">0</span>
-      </div>
-      <div class="kpi-sub">Interações com os posts</div>
+      <div class="kpi-label">Custo por Conversão</div>
+      <div class="kpi-value">R$ 28,74</div>
+      <div class="kpi-sub">CPA médio do período</div>
+      <div class="kpi-var" style="font-size:0.7rem;color:#d63232;margin-top:0.25rem;">▲ 14,5% vs Abril (R$ 25,09)</div>
     </div>
   </div>
 </section>
 
-<!-- ===== CONJUNTOS DE ANÚNCIOS ===== -->
+<!-- ===== CAMPANHAS GOOGLE ADS ===== -->
 <section class="section" id="conjuntos">
-  <span class="section-label purple">Distribuição por Conjunto</span>
-  <h2 class="section-title fade-in">Conjuntos de Anúncios</h2>
-  <p class="section-subtitle fade-in">A campanha foi veiculada em três conjuntos simultâneos: a cidade-sede, as regiões vizinhas e o público de remarketing.</p>
+  <span class="section-label purple">Google Ads</span>
+  <h2 class="section-title fade-in">Performance por Campanha</h2>
+  <p class="section-subtitle fade-in">Quatro campanhas ativas em maio. PMAX VPF com melhor CPA — R$ 22,07. Pesquisa atuou como suporte de qualidade sem conversões diretas.</p>
 
   <div class="conjunto-grid">
-    <!-- GEO PRIMÁRIA -->
     <div class="conjunto-card primaria fade-in">
-      <div class="conjunto-tag">Geo Primária</div>
-      <div class="conjunto-title">Alagoinhas — BA</div>
-      <div class="conjunto-desc">Alagoinhas registrou <strong>251.770 usuários únicos alcançados</strong> — superando a população estimada do município, incluindo público residente e em trânsito pela cidade.</div>
+      <div class="conjunto-tag">Performance Max</div>
+      <div class="conjunto-title">PMAX — Villa Praia do Forte</div>
+      <div class="conjunto-desc">Melhor campanha do mês com <strong>CPA de R$ 22,07</strong> — 23% abaixo da média. Maior eficiência histórica na unidade VPF.</div>
       <div class="conjunto-metrics">
-        <div class="cm-item">
-          <span class="cm-val">923.996</span>
-          <span class="cm-key">Impressões</span>
-        </div>
-        <div class="cm-item">
-          <span class="cm-val">251.770</span>
-          <span class="cm-key">Contas alcançadas</span>
-        </div>
-        <div class="cm-item">
-          <span class="cm-val">1.203</span>
-          <span class="cm-key">Cliques</span>
-        </div>
-        <div class="cm-item">
-          <span class="cm-val">3,67×</span>
-          <span class="cm-key">Frequência</span>
-        </div>
+        <div class="cm-item"><span class="cm-val">83</span><span class="cm-key">Conversões</span></div>
+        <div class="cm-item"><span class="cm-val">R$ 22,07</span><span class="cm-key">CPA</span></div>
+        <div class="cm-item"><span class="cm-val">R$ 1.831</span><span class="cm-key">Investimento</span></div>
+        <div class="cm-item"><span class="cm-val">4,53%</span><span class="cm-key">Taxa conv.</span></div>
       </div>
       <div class="conjunto-bar">
-        <div class="cb-label">Participação no total de impressões</div>
-        <div class="cb-track">
-          <div class="cb-fill" data-width="45.6%" style="width:0%"></div>
-        </div>
-        <div class="cb-pct">45,6%</div>
+        <div class="cb-label">Participação nas conversões</div>
+        <div class="cb-track"><div class="cb-fill" data-width="42.1%" style="width:0%"></div></div>
+        <div class="cb-pct">42,1%</div>
       </div>
     </div>
 
-    <!-- GEO SECUNDÁRIA -->
     <div class="conjunto-card secundaria fade-in">
-      <div class="conjunto-tag">Geo Secundária</div>
-      <div class="conjunto-title">Região — Cidades Vizinhas</div>
-      <div class="conjunto-desc">Araçás, Cardeal da Silva, Catu, Entre Rios, Inhambupe, Ouriçangas, São Sebastião do Passé e Sátiro Dias.</div>
+      <div class="conjunto-tag">Performance Max</div>
+      <div class="conjunto-title">PMAX — Geral</div>
+      <div class="conjunto-desc">Cobertura para todas as unidades. CPA de <strong>R$ 31,07</strong>. Complemento ao VPF garantindo amplitude de alcance.</div>
       <div class="conjunto-metrics">
-        <div class="cm-item">
-          <span class="cm-val">575.296</span>
-          <span class="cm-key">Impressões</span>
-        </div>
-        <div class="cm-item">
-          <span class="cm-val">174.332</span>
-          <span class="cm-key">Contas alcançadas</span>
-        </div>
-        <div class="cm-item">
-          <span class="cm-val">749</span>
-          <span class="cm-key">Cliques</span>
-        </div>
-        <div class="cm-item">
-          <span class="cm-val">3,30×</span>
-          <span class="cm-key">Frequência</span>
-        </div>
+        <div class="cm-item"><span class="cm-val">57</span><span class="cm-key">Conversões</span></div>
+        <div class="cm-item"><span class="cm-val">R$ 31,07</span><span class="cm-key">CPA</span></div>
+        <div class="cm-item"><span class="cm-val">R$ 1.771</span><span class="cm-key">Investimento</span></div>
+        <div class="cm-item"><span class="cm-val">3,22%</span><span class="cm-key">Taxa conv.</span></div>
       </div>
       <div class="conjunto-bar">
-        <div class="cb-label">Participação no total de impressões</div>
-        <div class="cb-track">
-          <div class="cb-fill" data-width="28.4%" style="width:0%"></div>
-        </div>
-        <div class="cb-pct">28,4%</div>
+        <div class="cb-label">Participação nas conversões</div>
+        <div class="cb-track"><div class="cb-fill" data-width="28.9%" style="width:0%"></div></div>
+        <div class="cb-pct">28,9%</div>
       </div>
     </div>
 
-    <!-- REMARKETING -->
     <div class="conjunto-card remarketing fade-in">
-      <div class="conjunto-tag">Público Personalizado</div>
-      <div class="conjunto-title">Remarketing</div>
-      <div class="conjunto-desc">Quem já engajou com a PROVAX e perfis semelhantes. Maior frequência da campanha — <strong>5,53×</strong> — reforçando o vínculo com o público mais próximo da marca.</div>
+      <div class="conjunto-tag">Demand Gen</div>
+      <div class="conjunto-title">Geração de Demanda</div>
+      <div class="conjunto-desc">Remarketing visual no meio do funil. CPA de <strong>R$ 32,40</strong>. Reimpacta visitantes da LP acelerando a decisão de matrícula.</div>
       <div class="conjunto-metrics">
-        <div class="cm-item">
-          <span class="cm-val">526.954</span>
-          <span class="cm-key">Impressões</span>
-        </div>
-        <div class="cm-item">
-          <span class="cm-val">95.109</span>
-          <span class="cm-key">Contas alcançadas</span>
-        </div>
-        <div class="cm-item">
-          <span class="cm-val">687</span>
-          <span class="cm-key">Cliques</span>
-        </div>
-        <div class="cm-item">
-          <span class="cm-val">5,53×</span>
-          <span class="cm-key">Frequência</span>
-        </div>
+        <div class="cm-item"><span class="cm-val">57</span><span class="cm-key">Conversões</span></div>
+        <div class="cm-item"><span class="cm-val">R$ 32,40</span><span class="cm-key">CPA</span></div>
+        <div class="cm-item"><span class="cm-val">R$ 1.846</span><span class="cm-key">Investimento</span></div>
+        <div class="cm-item"><span class="cm-val">3,19%</span><span class="cm-key">Taxa conv.</span></div>
       </div>
       <div class="conjunto-bar">
-        <div class="cb-label">Participação no total de impressões</div>
-        <div class="cb-track">
-          <div class="cb-fill" data-width="26.0%" style="width:0%"></div>
-        </div>
-        <div class="cb-pct">26,0%</div>
+        <div class="cb-label">Participação nas conversões</div>
+        <div class="cb-track"><div class="cb-fill" data-width="28.9%" style="width:0%"></div></div>
+        <div class="cb-pct">28,9%</div>
+      </div>
+    </div>
+
+    <div class="conjunto-card fade-in" style="border-top:3px solid #888;">
+      <div class="conjunto-tag" style="background:rgba(100,100,100,0.1);color:#666;">Pesquisa</div>
+      <div class="conjunto-title">Pesquisa</div>
+      <div class="conjunto-desc">Campanha de busca ativa como suporte de qualidade. <strong>CTR de 16,33%</strong> — o maior entre as campanhas. Captura de intenção direta sem geração de conversões no período.</div>
+      <div class="conjunto-metrics">
+        <div class="cm-item"><span class="cm-val">0</span><span class="cm-key">Conversões</span></div>
+        <div class="cm-item"><span class="cm-val">16,33%</span><span class="cm-key">CTR</span></div>
+        <div class="cm-item"><span class="cm-val">R$ 212</span><span class="cm-key">Investimento</span></div>
+        <div class="cm-item"><span class="cm-val">194</span><span class="cm-key">Cliques</span></div>
+      </div>
+      <div class="conjunto-bar">
+        <div class="cb-label">Participação no investimento</div>
+        <div class="cb-track"><div class="cb-fill" data-width="3.7%" style="width:0%;background:linear-gradient(90deg,#888,#aaa)"></div></div>
+        <div class="cb-pct">3,7%</div>
       </div>
     </div>
   </div>
+
+  <div class="two-charts fade-in">
+    <div class="chart-container">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Distribuição do Investimento</div>
+          <div class="chart-description">Por campanha Google Ads em maio</div>
+        </div>
+      </div>
+      <div class="chart-wrapper" style="height:230px"><canvas id="chartGoogleInvest"></canvas></div>
+    </div>
+    <div class="chart-container">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Distribuição de Conversões</div>
+          <div class="chart-description">PMAX VPF liderou com 42% das conversões</div>
+        </div>
+      </div>
+      <div class="chart-wrapper" style="height:230px"><canvas id="chartGoogleConv"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GOOGLE ADS — DEMOGRAPHICS ===== -->
+<section class="section" id="google-demo">
+  <span class="section-label">Google Ads</span>
+  <h2 class="section-title fade-in">Perfil de Cliques — Google Ads</h2>
+  <p class="section-subtitle fade-in">Distribuição de cliques por faixa etária nas campanhas Google Ads em maio. A faixa 18–24 lidera em cliques — comportamento comum em campanhas de busca onde jovens pesquisam por seus pais.</p>
 
   <div class="chart-section fade-in">
     <div class="chart-container">
       <div class="chart-header">
         <div>
-          <div class="chart-title">Distribuição de Impressões por Conjunto</div>
-          <div class="chart-description">Geo Primária concentrou 45,6% das impressões — cobertura regional equilibrada entre os três conjuntos.</div>
+          <div class="chart-title">Cliques por Faixa Etária — Google Ads</div>
+          <div class="chart-description">Total de 1.171 cliques com dados demográficos disponíveis</div>
         </div>
       </div>
-      <div class="chart-wrapper" style="height:260px">
-        <canvas id="chartConjuntos"></canvas>
-      </div>
+      <div class="chart-wrapper" style="height:240px"><canvas id="chartIdadeGoogle"></canvas></div>
     </div>
   </div>
 
-</section>
-
-<!-- ===== ANÚNCIOS / CRIATIVOS ===== -->
-<section class="section" id="anuncios">
-  <span class="section-label teal">Criativos</span>
-  <h2 class="section-title fade-in">Anúncios da Campanha</h2>
-  <p class="section-subtitle fade-in">Três criativos foram veiculados simultaneamente em todos os conjuntos. Os resultados abaixo consolidam a performance de cada anúncio independentemente do conjunto em que foi exibido.</p>
-
-  <div class="ad-grid">
-
-    <div class="ad-card fade-in">
-      <div class="ad-frame">
-        <img src="assets/dark_card.jpeg" alt="[DARK] CARD PROVAX" />
-      </div>
-      <div class="ad-body">
-        <div class="ad-header-row">
-          <div class="ad-rank-badge rank-1">&#9733; Maior alcance</div>
-          <div class="ad-format-tag">Dark · Card</div>
-        </div>
-        <div class="ad-name">[DARK] CARD PROVAX</div>
-        <div class="ad-metrics">
-          <div class="am-item am-highlight">
-            <span class="am-val">813.870</span>
-            <span class="am-key">Impressões</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">239.000</span>
-            <span class="am-key">Alcance</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">981</span>
-            <span class="am-key">Cliques</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">0,121%</span>
-            <span class="am-key">CTR</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">1.048</span>
-            <span class="am-key">Visitas IG</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">1.011</span>
-            <span class="am-key">Engajamentos</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ad-card fade-in">
-      <div class="ad-frame">
-        <img src="assets/feed_card.jpg" alt="CARD FEED" />
-      </div>
-      <div class="ad-body">
-        <div class="ad-header-row">
-          <div class="ad-rank-badge rank-2">&#9733; Maior engajamento</div>
-          <div class="ad-format-tag">Feed · Card</div>
-        </div>
-        <div class="ad-name">CARD FEED</div>
-        <div class="ad-metrics">
-          <div class="am-item am-highlight">
-            <span class="am-val">1.066.746</span>
-            <span class="am-key">Impressões</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">229.372</span>
-            <span class="am-key">Alcance</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">1.351</span>
-            <span class="am-key">Cliques</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">0,127%</span>
-            <span class="am-key">CTR</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">973</span>
-            <span class="am-key">Visitas IG</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">4.932</span>
-            <span class="am-key">Engajamentos</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ad-card fade-in">
-      <div class="ad-carousel-frame" id="carrosselAd">
-        <div class="acf-track">
-          <div class="acf-slide"><img src="assets/carrossel1.png" alt="Slide 1" /></div>
-          <div class="acf-slide"><img src="assets/carrossel2.png" alt="Slide 2" /></div>
-          <div class="acf-slide"><img src="assets/carrossel3.png" alt="Slide 3" /></div>
-          <div class="acf-slide"><img src="assets/carrossel4.png" alt="Slide 4" /></div>
-        </div>
-        <button class="acf-btn acf-prev" aria-label="Anterior">&#8249;</button>
-        <button class="acf-btn acf-next" aria-label="Próximo">&#8250;</button>
-        <div class="acf-dots">
-          <span class="acf-dot active"></span>
-          <span class="acf-dot"></span>
-          <span class="acf-dot"></span>
-          <span class="acf-dot"></span>
-        </div>
-        <div class="acf-slide-count" id="carrosselCount">1 / 4</div>
-      </div>
-      <div class="ad-body">
-        <div class="ad-header-row">
-          <div class="ad-rank-badge rank-3">Carrossel · 4 slides</div>
-          <div class="ad-format-tag">Dark · Carrossel</div>
-        </div>
-        <div class="ad-name">[DARK] CARROSSEL PROVAX</div>
-        <div class="ad-metrics">
-          <div class="am-item am-highlight">
-            <span class="am-val">145.630</span>
-            <span class="am-key">Impressões</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">98.286</span>
-            <span class="am-key">Alcance</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">307</span>
-            <span class="am-key">Cliques</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">0,211%</span>
-            <span class="am-key">CTR</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">326</span>
-            <span class="am-key">Visitas IG</span>
-          </div>
-          <div class="am-item">
-            <span class="am-val">383</span>
-            <span class="am-key">Engajamentos</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="chart-section fade-in">
-    <div class="chart-container">
-      <div class="chart-header">
-        <div>
-          <div class="chart-title">Impressões por Criativo</div>
-          <div class="chart-description">CARD FEED e DARK CARD concentraram 92,8% das impressões totais da campanha.</div>
-        </div>
-      </div>
-      <div class="chart-wrapper" style="height:220px">
-        <canvas id="chartAnuncios"></canvas>
-      </div>
-    </div>
-  </div>
-
-  <div class="insight-box teal fade-in">
-    <div class="insight-label">Destaque — CARD FEED</div>
-    <div class="insight-text">O CARD FEED gerou <strong>4.932 engajamentos</strong> com os posts — 78,0% de todos os engajamentos da campanha. O formato de feed nativo demonstra alta identificação do público com o conteúdo da PROVAX.</div>
-  </div>
-
-</section>
-
-<!-- ===== DEMOGRAFIA ===== -->
-<section class="section" id="demografia">
-  <span class="section-label purple">Perfil do Público</span>
-  <h2 class="section-title fade-in">Análise Demográfica</h2>
-  <p class="section-subtitle fade-in">Quem foram as pessoas impactadas pela campanha — distribuição por faixa etária e gênero.</p>
-
-  <div class="demo-grid">
-    <div class="chart-container fade-in">
-      <div class="chart-header">
-        <div>
-          <div class="chart-title">Impressões por Faixa Etária</div>
-          <div class="chart-description">Distribuição das impressões entre os grupos de idade.</div>
-        </div>
-      </div>
-      <div class="chart-wrapper" style="height:280px">
-        <canvas id="chartIdade"></canvas>
-      </div>
-    </div>
-
-    <div class="chart-container fade-in">
-      <div class="chart-header">
-        <div>
-          <div class="chart-title">Distribuição por Gênero</div>
-          <div class="chart-description">Participação feminina e masculina no total de impressões.</div>
-        </div>
-      </div>
-      <div class="chart-wrapper" style="height:280px">
-        <canvas id="chartGenero"></canvas>
-      </div>
-    </div>
-  </div>
-
-  <div class="grid-2 fade-in" style="margin-top: var(--lg)">
+  <div class="grid-2 fade-in" style="margin-top:var(--lg)">
     <div class="insight-box teal">
-      <div class="insight-label">Cobertura ampla e diversificada</div>
-      <div class="insight-text">A campanha impactou um público ativo e diversificado em diferentes faixas etárias — base sólida para consolidar a PROVAX como referência em saúde preventiva na região.</div>
+      <div class="insight-label">18–24 lidera em cliques (38,4%)</div>
+      <div class="insight-text">A faixa mais jovem é a que mais clica nos anúncios — comportamento esperado em buscas educacionais, onde filhos ou jovens pesquisam sobre o colégio. As <strong>conversões de fato vêm de pais</strong> (35–54 anos) que acessam a LP depois.</div>
     </div>
-    <div class="insight-box" style="border-left-color: var(--px-purple); background: rgba(91,44,111,0.05)">
-      <div class="insight-label" style="color: var(--px-purple)">Predominância feminina</div>
-      <div class="insight-text">O público feminino recebeu <strong>58,0%</strong> das impressões. As mulheres são as principais responsáveis pela saúde preventiva da família — alinhamento estratégico com o posicionamento da PROVAX.</div>
+    <div class="insight-box" style="border-left-color:var(--px-purple);background:rgba(91,44,111,0.05)">
+      <div class="insight-label" style="color:var(--px-purple)">35–54 anos: 38,7% dos cliques</div>
+      <div class="insight-text">A faixa de tomadores de decisão de matrícula (35–44 e 45–54) representa quase <strong>40% dos cliques</strong> — público com alta intenção de conversão que chega à LP já qualificado pela busca ativa.</div>
     </div>
   </div>
+</section>
 
-  <div class="chart-container fade-in" style="margin-top: var(--lg)">
-    <div class="chart-title" style="margin-bottom: var(--md)">Detalhamento por Faixa Etária</div>
-    <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-      <table style="width:100%; min-width:380px; border-collapse: collapse; font-size: 0.88rem">
+<!-- ===== META ADS — KPIs ===== -->
+<section class="section" id="meta-ads">
+  <span class="section-label teal">Meta Ads</span>
+  <h2 class="section-title fade-in">Resumo Executivo — Meta Ads</h2>
+  <p class="section-subtitle fade-in">Meta Ads em maio com foco em funil de audiência — engajamento de vídeo, visitas ao perfil e reconhecimento de marca. Sem campanha de leads ativa no período.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card teal fade-in">
+      <div class="kpi-label">Investimento</div>
+      <div class="kpi-value">R$ 3.024</div>
+      <div class="kpi-sub">35% do orçamento total</div>
+    </div>
+    <div class="kpi-card purple fade-in">
+      <div class="kpi-label">Impressões</div>
+      <div class="kpi-value"><span class="count-up" data-target="378620" data-format="compact">0</span></div>
+      <div class="kpi-sub">Veiculações nas redes sociais</div>
+    </div>
+    <div class="kpi-card fade-in">
+      <div class="kpi-label">Alcance</div>
+      <div class="kpi-value"><span class="count-up" data-target="122985" data-format="compact">0</span></div>
+      <div class="kpi-sub">Contas únicas alcançadas</div>
+    </div>
+    <div class="kpi-card fade-in">
+      <div class="kpi-label">Cliques</div>
+      <div class="kpi-value"><span class="count-up" data-target="2894" data-format="standard">0</span></div>
+      <div class="kpi-sub">Cliques no link nos anúncios</div>
+    </div>
+    <div class="kpi-card teal fade-in">
+      <div class="kpi-label">Reproduções de Vídeo</div>
+      <div class="kpi-value"><span class="count-up" data-target="265561" data-format="compact">0</span></div>
+      <div class="kpi-sub">Visualizações dos vídeos veiculados</div>
+    </div>
+    <div class="kpi-card fade-in">
+      <div class="kpi-label">Engajamentos</div>
+      <div class="kpi-value"><span class="count-up" data-target="73239" data-format="standard">0</span></div>
+      <div class="kpi-sub">Interações com posts e vídeos</div>
+    </div>
+    <div class="kpi-card purple fade-in">
+      <div class="kpi-label">Custo por Engajamento</div>
+      <div class="kpi-value">R$ 0,041</div>
+      <div class="kpi-sub">CPE médio de todos os anúncios</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== META ADS — PERFORMANCE POR CAMPANHA ===== -->
+<section class="section" id="meta-camp">
+  <span class="section-label teal">Meta Ads</span>
+  <h2 class="section-title fade-in">Performance por Objetivo de Campanha</h2>
+  <p class="section-subtitle fade-in">Distribuição do investimento e resultados por objetivo. Engajamento de vídeo recebeu 64,8% do budget Meta — estratégia de construção de audiência para futuros ciclos de matrícula.</p>
+
+  <div class="two-charts fade-in">
+    <div class="chart-container">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Distribuição do Investimento Meta</div>
+          <div class="chart-description">Por objetivo de campanha — maio 2026</div>
+        </div>
+      </div>
+      <div class="chart-wrapper" style="height:240px"><canvas id="chartMetaObjetivo"></canvas></div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;">
+      <table class="meta-table">
         <thead>
           <tr>
-            <th style="text-align:left; padding: 10px 12px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#888; border-bottom: 1px solid #E0E0E0">Faixa Etária</th>
-            <th style="text-align:right; padding: 10px 12px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#888; border-bottom: 1px solid #E0E0E0">Impressões</th>
-            <th style="text-align:right; padding: 10px 12px; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#888; border-bottom: 1px solid #E0E0E0">Alcance</th>
+            <th>Campanha</th>
+            <th>Objetivo</th>
+            <th>Resultado</th>
+            <th>Investimento</th>
+            <th>Custo/Result.</th>
+            <th>Status</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td style="padding: 10px 12px; font-weight:600; color:#333; border-bottom:1px solid #F0F0F0">18–24</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">458.980</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">95.182</td>
+            <td class="td-val">Engajamento</td>
+            <td>ThruPlays</td>
+            <td class="td-val">10.594</td>
+            <td>R$ 1.958,57</td>
+            <td>R$ 0,18</td>
+            <td><span class="status-badge ativo">Ativo</span></td>
           </tr>
           <tr>
-            <td style="padding: 10px 12px; font-weight:600; color:#333; border-bottom:1px solid #F0F0F0">25–34</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">681.097</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">143.776</td>
+            <td class="td-val">Visita ao Perfil</td>
+            <td>Perfil IG</td>
+            <td class="td-val">2.328</td>
+            <td>R$ 809,39</td>
+            <td>R$ 0,35</td>
+            <td><span class="status-badge ativo">Ativo</span></td>
           </tr>
           <tr>
-            <td style="padding: 10px 12px; font-weight:600; color:#333; border-bottom:1px solid #F0F0F0">35–44</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">325.884</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">70.613</td>
+            <td class="td-val">Reconhecimento</td>
+            <td>Alcance</td>
+            <td class="td-val">33.853</td>
+            <td>R$ 198,85</td>
+            <td>R$ 5,87</td>
+            <td><span class="status-badge ativo">Ativo</span></td>
           </tr>
           <tr>
-            <td style="padding: 10px 12px; font-weight:600; color:#333; border-bottom:1px solid #F0F0F0">45–54</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">326.350</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">55.223</td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 12px; font-weight:600; color:#333; border-bottom:1px solid #F0F0F0">55–64</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">160.654</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444; border-bottom:1px solid #F0F0F0">27.066</td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 12px; font-weight:600; color:#333">65+</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444">73.257</td>
-            <td style="padding: 10px 12px; text-align:right; color:#444">12.705</td>
+            <td class="td-val">Tráfego</td>
+            <td>Link Click</td>
+            <td class="td-val">194</td>
+            <td>R$ 57,51</td>
+            <td>R$ 0,30</td>
+            <td><span class="status-badge ativo">Ativo</span></td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
+</section>
 
+<!-- ===== DEMOGRAFIA + SEGMENTOS ===== -->
+<section class="section" id="demografia">
+  <span class="section-label purple">Perfil do Público</span>
+  <h2 class="section-title fade-in">Análise Demográfica e por Segmento</h2>
+  <p class="section-subtitle fade-in">Perfil das pessoas alcançadas pelas campanhas de Meta Ads, incluindo a análise por etapa de ensino (EI, EFAI, EFAF) e segmento territorial (Praia do Forte).</p>
 
+  <div class="demo-grid">
+    <div class="chart-container fade-in">
+      <div class="chart-header"><div>
+        <div class="chart-title">Alcance por Faixa Etária — Meta Ads</div>
+        <div class="chart-description">Pessoas alcançadas por grupo de idade. Faixa 35–44 é o público primário.</div>
+      </div></div>
+      <div class="chart-wrapper" style="height:260px"><canvas id="chartIdade"></canvas></div>
+    </div>
+    <div class="chart-container fade-in">
+      <div class="chart-header"><div>
+        <div class="chart-title">Distribuição por Gênero</div>
+        <div class="chart-description">Participação feminina e masculina no alcance total.</div>
+      </div></div>
+      <div class="chart-wrapper" style="height:260px"><canvas id="chartGenero"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2 fade-in" style="margin-top:var(--lg)">
+    <div class="insight-box teal">
+      <div class="insight-label">Faixa 35–44: pais em decisão ativa</div>
+      <div class="insight-text">A faixa 35–44 concentrou <strong>R$ 1.642,74 de investimento</strong> e 53.995 pessoas alcançadas — pais e mães na fase mais ativa de escolha de colégio para seus filhos.</div>
+    </div>
+    <div class="insight-box" style="border-left-color:var(--px-purple);background:rgba(91,44,111,0.05)">
+      <div class="insight-label" style="color:var(--px-purple)">68,4% público feminino</div>
+      <div class="insight-text">Mães representam a maioria dos alcançados — decisoras centrais em matrículas escolares, especialmente em colégios bilíngues de período integral como o Villa.</div>
+    </div>
+  </div>
+
+  <!-- Segmentos por Etapa de Ensino -->
+  <span class="section-label teal" style="margin-top:var(--2xl);display:block;">Segmentação por Etapa de Ensino</span>
+  <h3 class="section-title fade-in" style="font-size:clamp(1.4rem,3vw,2rem);margin-top:0.5rem;">Resultados por Público-Alvo</h3>
+  <p class="section-subtitle fade-in">Os conjuntos de anúncios foram segmentados por etapa de ensino — cada segmento representa pais com filhos em diferentes fases escolares. Os resultados abaixo consolidam todas as campanhas por segmento.</p>
+
+  <div class="seg-grid fade-in">
+    <div class="seg-card" style="border-top:3px solid #0D1B6E;">
+      <div class="seg-tag">EI · Educação Infantil</div>
+      <div class="seg-title">Pais com filhos pequenos</div>
+      <div class="seg-metrics">
+        <div class="seg-item"><div class="si-val">R$ 506</div><div class="si-key">Investimento</div></div>
+        <div class="seg-item"><div class="si-val">~25.000</div><div class="si-key">Alcance</div></div>
+        <div class="seg-item"><div class="si-val">9.946</div><div class="si-key">Engajamentos</div></div>
+        <div class="seg-item"><div class="si-val">647</div><div class="si-key">Cliques</div></div>
+      </div>
+    </div>
+    <div class="seg-card" style="border-top:3px solid #1A3CFF;">
+      <div class="seg-tag">EFAI · Anos Iniciais</div>
+      <div class="seg-title">Pais: 1° ao 5° ano</div>
+      <div class="seg-metrics">
+        <div class="seg-item"><div class="si-val">R$ 520</div><div class="si-key">Investimento</div></div>
+        <div class="seg-item"><div class="si-val">~26.000</div><div class="si-key">Alcance</div></div>
+        <div class="seg-item"><div class="si-val">7.116</div><div class="si-key">Engajamentos</div></div>
+        <div class="seg-item"><div class="si-val">605</div><div class="si-key">Cliques</div></div>
+      </div>
+    </div>
+    <div class="seg-card" style="border-top:3px solid #4A6AFF;">
+      <div class="seg-tag">EFAF · Anos Finais</div>
+      <div class="seg-title">Pais: 6° ao 9° ano</div>
+      <div class="seg-metrics">
+        <div class="seg-item"><div class="si-val">R$ 672</div><div class="si-key">Investimento</div></div>
+        <div class="seg-item"><div class="si-val">~60.000</div><div class="si-key">Alcance</div></div>
+        <div class="seg-item"><div class="si-val">38.442</div><div class="si-key">Engajamentos</div></div>
+        <div class="seg-item"><div class="si-val">656</div><div class="si-key">Cliques</div></div>
+      </div>
+    </div>
+    <div class="seg-card" style="border-top:3px solid #17A697;">
+      <div class="seg-tag">VPF · Praia do Forte</div>
+      <div class="seg-title">Segmento territorial VPF</div>
+      <div class="seg-metrics">
+        <div class="seg-item"><div class="si-val">R$ 1.069</div><div class="si-key">Investimento</div></div>
+        <div class="seg-item"><div class="si-val">~32.000</div><div class="si-key">Alcance</div></div>
+        <div class="seg-item"><div class="si-val">17.330</div><div class="si-key">Engajamentos</div></div>
+        <div class="seg-item"><div class="si-val">615</div><div class="si-key">Cliques</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-section fade-in">
+    <div class="chart-container">
+      <div class="chart-header"><div>
+        <div class="chart-title">Engajamentos por Segmento</div>
+        <div class="chart-description">EFAF concentrou 52,5% de todos os engajamentos — pais com filhos no fundamental final têm maior engajamento com o conteúdo do Villa.</div>
+      </div></div>
+      <div class="chart-wrapper" style="height:200px"><canvas id="chartSegmentos"></canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-container fade-in" style="margin-top:var(--lg)">
+    <div class="chart-title" style="margin-bottom:var(--md)">Detalhamento por Faixa Etária</div>
+    <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table style="width:100%;min-width:380px;border-collapse:collapse;font-size:0.88rem">
+        <thead><tr>
+          <th style="text-align:left;padding:10px 12px;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#888;border-bottom:1px solid #E0E0E0">Faixa Etária</th>
+          <th style="text-align:right;padding:10px 12px;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#888;border-bottom:1px solid #E0E0E0">Investimento</th>
+          <th style="text-align:right;padding:10px 12px;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#888;border-bottom:1px solid #E0E0E0">Alcance</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:10px 12px;font-weight:600;color:#333;border-bottom:1px solid #F0F0F0">35–44</td><td style="padding:10px 12px;text-align:right;color:#444;border-bottom:1px solid #F0F0F0">R$ 1.642,74</td><td style="padding:10px 12px;text-align:right;color:#444;border-bottom:1px solid #F0F0F0">53.995</td></tr>
+          <tr><td style="padding:10px 12px;font-weight:600;color:#333;border-bottom:1px solid #F0F0F0">25–34</td><td style="padding:10px 12px;text-align:right;color:#444;border-bottom:1px solid #F0F0F0">R$ 683,15</td><td style="padding:10px 12px;text-align:right;color:#444;border-bottom:1px solid #F0F0F0">37.487</td></tr>
+          <tr><td style="padding:10px 12px;font-weight:600;color:#333;border-bottom:1px solid #F0F0F0">45–54</td><td style="padding:10px 12px;text-align:right;color:#444;border-bottom:1px solid #F0F0F0">R$ 648,68</td><td style="padding:10px 12px;text-align:right;color:#444;border-bottom:1px solid #F0F0F0">28.945</td></tr>
+          <tr><td style="padding:10px 12px;font-weight:600;color:#333">55+</td><td style="padding:10px 12px;text-align:right;color:#444">R$ 40,85</td><td style="padding:10px 12px;text-align:right;color:#444">~3.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CRIATIVOS META ADS ===== -->
+<section class="section" id="anuncios">
+  <span class="section-label teal">Criativos</span>
+  <h2 class="section-title fade-in">Anúncios em Destaque — Meta Ads</h2>
+  <p class="section-subtitle fade-in">Resultados consolidados por criativo — somando todas as veiculações do mesmo anúncio em diferentes conjuntos. 13 criativos veiculados no período.</p>
+
+  <div class="ad-grid">
+    <!-- VILLA FESTIVAL -->
+    <div class="ad-card fade-in">
+      <div class="ad-frame">
+        <img src="assets/Villa Festival- EFAF - VPF.png" alt="Villa Festival EFAF VPF" />
+      </div>
+      <div class="ad-body">
+        <div class="ad-header-row">
+          <div class="ad-rank-badge rank-1">&#9733; Maior engajamento</div>
+          <div class="ad-format-tag">Vídeo · 4 conj.</div>
+        </div>
+        <div class="ad-name">Villa Festival — EFAF / VPF</div>
+        <div class="ad-metrics">
+          <div class="am-item am-highlight"><span class="am-val">31.247</span><span class="am-key">Engajamentos</span></div>
+          <div class="am-item"><span class="am-val">7.392</span><span class="am-key">ThruPlays</span></div>
+          <div class="am-item"><span class="am-val">46.780</span><span class="am-key">Alcance</span></div>
+          <div class="am-item"><span class="am-val">271</span><span class="am-key">Cliques</span></div>
+          <div class="am-item"><span class="am-val">R$ 538,42</span><span class="am-key">Investimento</span></div>
+          <div class="am-item"><span class="am-val">42,3%</span><span class="am-key">Taxa Interação</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALIMENTAÇÃO SAUDÁVEL -->
+    <div class="ad-card fade-in">
+      <div class="ad-frame">
+        <img src="assets/Alimentação Saudável - EI - VPF.png" alt="Alimentação Saudável EI VPF" />
+      </div>
+      <div class="ad-body">
+        <div class="ad-header-row">
+          <div class="ad-rank-badge rank-2">&#9733; Maior alcance no perfil</div>
+          <div class="ad-format-tag">Vídeo · 2 conj.</div>
+        </div>
+        <div class="ad-name">Alimentação Saudável — EI / VPF</div>
+        <div class="ad-metrics">
+          <div class="am-item am-highlight"><span class="am-val">9.729</span><span class="am-key">Engajamentos</span></div>
+          <div class="am-item"><span class="am-val">2.505</span><span class="am-key">ThruPlays</span></div>
+          <div class="am-item"><span class="am-val">24.845</span><span class="am-key">Alcance</span></div>
+          <div class="am-item"><span class="am-val">646</span><span class="am-key">Cliques</span></div>
+          <div class="am-item"><span class="am-val">R$ 461,87</span><span class="am-key">Investimento</span></div>
+          <div class="am-item"><span class="am-val">22,8%</span><span class="am-key">Taxa Interação</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VILLA ALUMNA -->
+    <div class="ad-card fade-in">
+      <div class="ad-frame">
+        <img src="assets/Villa Alumna - Ana Chaves.png" alt="Villa Alumna Ana Chaves" />
+      </div>
+      <div class="ad-body">
+        <div class="ad-header-row">
+          <div class="ad-rank-badge rank-3">Testemunho · 4 conj.</div>
+          <div class="ad-format-tag">Vídeo · Multi-obj.</div>
+        </div>
+        <div class="ad-name">Villa Alumna — Ana Chaves</div>
+        <div class="ad-metrics">
+          <div class="am-item am-highlight"><span class="am-val">9.317</span><span class="am-key">Engajamentos</span></div>
+          <div class="am-item"><span class="am-val">1.963</span><span class="am-key">ThruPlays</span></div>
+          <div class="am-item"><span class="am-val">31.546</span><span class="am-key">Alcance</span></div>
+          <div class="am-item"><span class="am-val">599</span><span class="am-key">Cliques</span></div>
+          <div class="am-item"><span class="am-val">R$ 318,63</span><span class="am-key">Investimento</span></div>
+          <div class="am-item"><span class="am-val">20,9%</span><span class="am-key">Taxa Interação</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gráfico 13 criativos -->
+  <div class="chart-section fade-in">
+    <div class="chart-container">
+      <div class="chart-header"><div>
+        <div class="chart-title">Engajamentos — Todos os Criativos</div>
+        <div class="chart-description">13 criativos veiculados em maio, ordenados por engajamento total consolidado.</div>
+      </div></div>
+      <div class="chart-wrapper" style="height:340px"><canvas id="chartAnuncios"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Tabela completa 13 criativos -->
+  <div class="chart-container fade-in" style="margin-top:var(--lg);overflow-x:auto;">
+    <div class="chart-title" style="margin-bottom:var(--md)">Todos os Criativos — Resultados Consolidados</div>
+    <table class="full-table">
+      <thead><tr>
+        <th>Criativo</th>
+        <th>Alcance</th>
+        <th>Impressões</th>
+        <th>Cliques</th>
+        <th>Engajamento</th>
+        <th>Reproduções</th>
+        <th>Taxa Interação</th>
+      </tr></thead>
+      <tbody>
+        <tr class="highlight"><td>Villa Festival — EFAF / VPF</td><td>46.780</td><td>73.926</td><td>271</td><td>31.247</td><td>70.115</td><td>42,3%</td></tr>
+        <tr><td>Alimentação Saudável — EI / VPF</td><td>24.845</td><td>42.711</td><td>646</td><td>9.729</td><td>40.749</td><td>22,8%</td></tr>
+        <tr><td>Villa Alumna — Ana Chaves</td><td>31.546</td><td>44.473</td><td>599</td><td>9.317</td><td>42.655</td><td>20,9%</td></tr>
+        <tr><td>Espaços que acolhem — Anos Iniciais / VPF</td><td>21.957</td><td>48.634</td><td>345</td><td>8.965</td><td>45.633</td><td>18,4%</td></tr>
+        <tr><td>Lei Lucas</td><td>29.877</td><td>39.235</td><td>470</td><td>8.776</td><td>37.418</td><td>22,4%</td></tr>
+        <tr><td>La Couisine — Anos Iniciais / VPF</td><td>11.924</td><td>16.042</td><td>225</td><td>2.016</td><td>15.284</td><td>12,6%</td></tr>
+        <tr><td>Atividades Integrativas — EFAI / VP</td><td>3.584</td><td>9.153</td><td>68</td><td>1.617</td><td>8.472</td><td>17,7%</td></tr>
+        <tr><td>Villa Science — EFAF / VLN</td><td>4.724</td><td>5.168</td><td>111</td><td>1.110</td><td>4.971</td><td>21,5%</td></tr>
+        <tr><td>[STORY] Nossa Pausa</td><td>33.853</td><td>82.156</td><td>173</td><td>173</td><td>—</td><td>0,2%</td></tr>
+        <tr><td>Café com a Direção / VPF</td><td>7.214</td><td>8.907</td><td>106</td><td>122</td><td>—</td><td>1,4%</td></tr>
+        <tr><td>Villa Experience EI</td><td>4.925</td><td>6.803</td><td>70</td><td>88</td><td>64</td><td>1,3%</td></tr>
+        <tr><td>Acolhimento EI — VLN</td><td>186</td><td>221</td><td>0</td><td>57</td><td>200</td><td>25,8%*</td></tr>
+        <tr><td>Villa Experience EFAI</td><td>1.048</td><td>1.191</td><td>18</td><td>22</td><td>—</td><td>1,8%</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.72rem;color:#aaa;margin-top:0.75rem;">*Acolhimento EI com volume muito baixo — taxa não representativa. · Taxa de Interação = Engajamentos ÷ Impressões × 100</p>
+  </div>
+
+  <div class="insight-box teal fade-in" style="margin-top:var(--lg)">
+    <div class="insight-label">Espaços que acolhem: maior investimento, CPE competitivo</div>
+    <div class="insight-text">O criativo <strong>"Espaços que acolhem — Anos Iniciais / VPF"</strong> recebeu o maior investimento do Meta (R$ 693,42) com 8.965 engajamentos e CPE de R$ 0,077 — melhor custo por engajamento entre os criativos de alto volume.</div>
+  </div>
+</section>
+
+<!-- ===== COMPARATIVO MENSAL ===== -->
+<section class="section" id="comparativo">
+  <span class="section-label">Comparativo Mensal</span>
+  <h2 class="section-title fade-in">Evolução Mai × Mai</h2>
+  <p class="section-subtitle fade-in">Comparativo direto Maio 2025 vs Maio 2026. Evolução de volume com ganho expressivo de eficiência: leads quase dobraram (+98%), CPA caiu 60,7% e taxa de conversão cresceu 81,1%.</p>
+
+  <div class="chart-container fade-in" style="margin-top:1.5rem;overflow-x:auto;">
+    <table class="comp-table">
+      <thead><tr>
+        <th>Métrica</th>
+        <th>Maio 2025</th>
+        <th>Maio 2026</th>
+        <th>Var %</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Investimento Total</td><td class="td-val">R$ 7.244,75</td><td class="td-val">R$ 8.685,70</td><td style="text-align:right;font-weight:700;color:#d63232;">▲ 19,9%</td></tr>
+        <tr><td>Impressões Totais</td><td class="td-val">961.635</td><td class="td-val">419.378</td><td style="text-align:right;font-weight:700;color:#17A697;">▼ 56,4%</td></tr>
+        <tr><td>Cliques Totais</td><td class="td-val">8.123</td><td class="td-val">7.913</td><td style="text-align:right;font-weight:700;color:#17A697;">▼ 2,6%</td></tr>
+        <tr><td>Visitas LP Matrículas</td><td class="td-val">5.801</td><td class="td-val">4.688</td><td style="text-align:right;font-weight:700;color:#d63232;">▼ 19,2%</td></tr>
+        <tr><td>Leads / Conversões</td><td class="td-val">99</td><td class="td-val">197</td><td style="text-align:right;font-weight:700;color:#17A697;">▲ 98,0%</td></tr>
+        <tr><td>CPA Médio</td><td class="td-val">R$ 73,18</td><td class="td-val">R$ 28,74</td><td style="text-align:right;font-weight:700;color:#17A697;">▼ 60,7%</td></tr>
+        <tr><td>Taxa de Conversão LP</td><td class="td-val">2,64%</td><td class="td-val">4,78%</td><td style="text-align:right;font-weight:700;color:#17A697;">▲ 81,1%</td></tr>
+        <tr><td>Confirmações /obrigado</td><td class="td-val">153</td><td class="td-val">212</td><td style="text-align:right;font-weight:700;color:#17A697;">▲ 38,6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== ANALYTICS ===== -->
+<section class="section" id="analytics">
+  <span class="section-label">Analytics</span>
+  <h2 class="section-title fade-in">Funil de Conversão — LP de Matrículas</h2>
+  <p class="section-subtitle fade-in">Jornada do usuário na <em>/matriculavilla/</em> durante maio de 2026. Google CPC responsável por 93% do tráfego qualificado.</p>
+
+  <!-- Funil Visual -->
+  <div class="funnel-wrap fade-in">
+    <div class="funnel-step">
+      <div class="funnel-val">3.400</div>
+      <div class="funnel-lbl">Usuários Ativos</div>
+      <div class="funnel-sub">Visitors únicos na LP</div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-val">4.688</div>
+      <div class="funnel-lbl">Visualizações LP</div>
+      <div class="funnel-sub">/matriculavilla/ · 1,38 pág/user</div>
+    </div>
+    <div class="funnel-step" style="border-color:#17A697;background:rgba(23,166,151,0.05);">
+      <div class="funnel-val" style="color:#17A697;">212</div>
+      <div class="funnel-lbl">Confirmações</div>
+      <div class="funnel-sub">/obrigado · 4,78% taxa conv.</div>
+    </div>
+  </div>
+
+  <!-- Charts Analytics -->
+  <div class="two-charts fade-in">
+    <div class="chart-container">
+      <div class="chart-header"><div>
+        <div class="chart-title">Funil de Conversão</div>
+        <div class="chart-description">Visualizações → Usuários → Confirmações</div>
+      </div></div>
+      <div class="chart-wrapper" style="height:200px"><canvas id="chartFunil"></canvas></div>
+    </div>
+    <div class="chart-container">
+      <div class="chart-header"><div>
+        <div class="chart-title">Origem do Tráfego</div>
+        <div class="chart-description">Por fonte/mídia — visualizações LP em maio</div>
+      </div></div>
+      <div class="chart-wrapper" style="height:200px"><canvas id="chartFontes"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-2 fade-in" style="margin-top:var(--lg)">
+    <div class="insight-box teal">
+      <div class="insight-label">4,78% — Top 10% do setor educação</div>
+      <div class="insight-text">A LP superou o benchmark de 2,0% do setor educação em 2,4×. O tráfego de busca paga (Google CPC) converte a <strong>4,78%</strong> — confirmando a qualidade do público gerado pelas campanhas.</div>
+    </div>
+    <div class="insight-box" style="border-left-color:var(--px-purple);background:rgba(91,44,111,0.05)">
+      <div class="insight-label" style="color:var(--px-purple)">93% do tráfego via Google CPC</div>
+      <div class="insight-text">Quase todo o tráfego qualificado vem do Google Ads. O Meta contribui com visibilidade e audiência, mas a conversão direta na LP é quase exclusivamente gerada pelo Google — validando a alocação de 65% do budget.</div>
+    </div>
+  </div>
 </section>
 
 <!-- ===== DIAGNÓSTICO ===== -->
-<div class="diag-section-wrapper" id="diagnostico">
-  <video class="diag-video-bg" autoplay muted loop playsinline>
-    <source src="assets/video_mulher.mp4" type="video/mp4" />
+<div class="diag-section-wrapper" id="diagnostico" style="overflow:hidden;">
+  <video class="diag-video-bg" autoplay muted loop playsinline style="transform:scale(1.25);object-fit:cover;">
+    <source src="assets/video2villa.mp4" type="video/mp4" />
   </video>
   <div class="diag-video-overlay"></div>
-
   <div class="diag-inner">
     <span class="section-label diag-label">Diagnóstico</span>
     <h2 class="section-title diag-section-title fade-in">Análise da Campanha</h2>
-    <p class="section-subtitle diag-subtitle fade-in">Uma visão aprofundada dos resultados — o que a campanha entregou e como cada elemento contribuiu para o crescimento da marca PROVAX na região.</p>
-
+    <p class="section-subtitle diag-subtitle fade-in">Os principais indicadores de maio revelam eficiência crescente no Google e construção de audiência sólida no Meta — base para os próximos ciclos de matrícula do Villa.</p>
     <div class="diag-cards fade-in">
-
       <div class="diag-card-new">
         <div class="dcn-accent teal"></div>
         <div class="dcn-num">01</div>
-        <div class="dcn-metric">101,3%</div>
-        <div class="dcn-title">Meta superada</div>
-        <div class="dcn-text">A campanha entregou <strong>2.026.246 impressões</strong> — 26.246 acima da meta contratada de 2 milhões. Um resultado que demonstra consistência na gestão da verba e eficiência nas entregas ao longo de todo o mês.</div>
+        <div class="dcn-metric">R$ 22,07</div>
+        <div class="dcn-title">Melhor CPA do período</div>
+        <div class="dcn-text">PMAX VPF entregou <strong>83 conversões a R$ 22,07 cada</strong> — 23% abaixo da média geral do mês. Praia do Forte mantém a liderança histórica em eficiência de custo por matrícula.</div>
       </div>
-
       <div class="diag-card-new">
         <div class="dcn-accent blue"></div>
         <div class="dcn-num">02</div>
-        <div class="dcn-metric">251.770</div>
-        <div class="dcn-title">Alagoinhas além do esperado</div>
-        <div class="dcn-text">O alcance em Alagoinhas totalizou <strong>251.770 usuários únicos</strong> — superando a estimativa populacional do município, o que indica penetração além do público residente, incluindo pessoas que transitam ou têm vínculo com a cidade.</div>
+        <div class="dcn-metric">4,78%</div>
+        <div class="dcn-title">Taxa de conversão acima do mercado</div>
+        <div class="dcn-text">A LP <em>/matriculavilla/</em> converteu <strong>4,78% dos visitantes</strong> do Google CPC — 2,4× acima do benchmark de educação (2,0%). Maior que os 4,45% registrados em abril.</div>
       </div>
-
       <div class="diag-card-new">
         <div class="dcn-accent purple"></div>
         <div class="dcn-num">03</div>
-        <div class="dcn-metric">5,01×</div>
-        <div class="dcn-title">Frequência consolidada de marca</div>
-        <div class="dcn-text">Cada pessoa foi impactada em média <strong>5,01 vezes</strong> pela PROVAX ao longo do mês — nível que vai além do reconhecimento e começa a construir lembrança de marca duradoura na região.</div>
+        <div class="dcn-metric">197</div>
+        <div class="dcn-title">Conversões em maio</div>
+        <div class="dcn-text">197 conversões confirmadas com R$ 5.661 investidos no Google. As campanhas PMAX (VPF + Geral) responderam por <strong>71% das conversões totais</strong> — Performance Max como formato prioritário.</div>
       </div>
-
       <div class="diag-card-new">
         <div class="dcn-accent teal"></div>
         <div class="dcn-num">04</div>
-        <div class="dcn-metric">6.326</div>
-        <div class="dcn-title">Interações com os criativos</div>
-        <div class="dcn-text">O CARD FEED concentrou <strong>78% de todos os engajamentos</strong> da campanha com 4.932 interações — formato que demonstrou o maior alinhamento do público com a identidade visual e o tom da PROVAX.</div>
+        <div class="dcn-metric">98,5%</div>
+        <div class="dcn-title">Conversões via smartphone</div>
+        <div class="dcn-text">193 das 197 conversões aconteceram em dispositivos móveis. A LP e o formulário de matrículas precisam ser prioritariamente <strong>otimizados para mobile</strong> em todas as próximas atualizações.</div>
       </div>
-
       <div class="diag-card-new">
         <div class="dcn-accent blue"></div>
         <div class="dcn-num">05</div>
-        <div class="dcn-metric">56%</div>
-        <div class="dcn-title">Marca plantada no público jovem-adulto</div>
-        <div class="dcn-text">As faixas de 18 a 34 anos concentraram mais da metade da campanha. São as gerações que estão construindo seus hábitos de saúde preventiva — e a PROVAX chegou primeiro.</div>
+        <div class="dcn-metric">73.239</div>
+        <div class="dcn-title">Engajamentos no Meta Ads</div>
+        <div class="dcn-text">O Meta entregou <strong>73.239 engajamentos</strong> com CPE de R$ 0,041 e 10.594 ThruPlays a CPV de R$ 0,18. Villa Festival EFAF liderou com 31.247 engajamentos — maior criativo do mês.</div>
       </div>
-
       <div class="diag-card-new">
         <div class="dcn-accent purple"></div>
         <div class="dcn-num">06</div>
-        <div class="dcn-metric">58,0%</div>
-        <div class="dcn-title">Público feminino em destaque</div>
-        <div class="dcn-text">O público feminino recebeu 58% das impressões — perfil alinhado com o posicionamento da PROVAX em saúde preventiva, já que mulheres são as principais responsáveis pela saúde da família.</div>
+        <div class="dcn-metric">68,4%</div>
+        <div class="dcn-title">Público feminino, faixa 35–44</div>
+        <div class="dcn-text">O alcance Meta foi 68% feminino com foco na faixa 35–44 — mães como tomadoras de decisão em matrículas de colégios bilíngues. EFAF concentrou <strong>52% dos engajamentos</strong> por segmento.</div>
       </div>
-
     </div>
   </div>
 </div>
@@ -649,135 +873,47 @@
   <span class="section-label">Referência</span>
   <h2 class="section-title fade-in">Glossário de <span class="accent-blue">Métricas</span></h2>
   <p class="section-subtitle fade-in">Definição dos principais termos utilizados neste relatório.</p>
-
-  <div class="fade-in" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:1rem; margin-top:1.5rem;">
-
-    <div style="background:#F4F6FB; border-radius:12px; padding:1.25rem 1.5rem; border-left:3px solid #1A3CFF;">
-      <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#1A3CFF; margin-bottom:0.4rem;">Impressões</div>
-      <div style="font-size:0.92rem; color:#444; line-height:1.65;">Número total de vezes que o anúncio foi exibido na tela de alguém. Uma mesma pessoa pode gerar múltiplas impressões.</div>
-    </div>
-
-    <div style="background:#F4F6FB; border-radius:12px; padding:1.25rem 1.5rem; border-left:3px solid #1A3CFF;">
-      <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#1A3CFF; margin-bottom:0.4rem;">Alcance</div>
-      <div style="font-size:0.92rem; color:#444; line-height:1.65;">Número de contas únicas (pessoas) que viram o anúncio ao menos uma vez. Diferente de impressões — cada pessoa é contada uma única vez.</div>
-    </div>
-
-    <div style="background:#F4F6FB; border-radius:12px; padding:1.25rem 1.5rem; border-left:3px solid #1A3CFF;">
-      <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#1A3CFF; margin-bottom:0.4rem;">Frequência</div>
-      <div style="font-size:0.92rem; color:#444; line-height:1.65;">Média de vezes que cada pessoa alcançada viu os anúncios. Calculada como: Impressões ÷ Alcance.</div>
-    </div>
-
-    <div style="background:#F4F6FB; border-radius:12px; padding:1.25rem 1.5rem; border-left:3px solid #1A3CFF;">
-      <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#1A3CFF; margin-bottom:0.4rem;">CTR</div>
-      <div style="font-size:0.92rem; color:#444; line-height:1.65;">Click-Through Rate — taxa de cliques. Percentual de pessoas que clicaram no anúncio em relação ao total de impressões.</div>
-    </div>
-
-    <div style="background:#F4F6FB; border-radius:12px; padding:1.25rem 1.5rem; border-left:3px solid #1A3CFF;">
-      <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#1A3CFF; margin-bottom:0.4rem;">CPM</div>
-      <div style="font-size:0.92rem; color:#444; line-height:1.65;">Custo por Mil Impressões. Métrica padrão para campanhas de reconhecimento de marca, onde o objetivo é alcançar o maior número de pessoas.</div>
-    </div>
-
-    <div style="background:#F4F6FB; border-radius:12px; padding:1.25rem 1.5rem; border-left:3px solid #1A3CFF;">
-      <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#1A3CFF; margin-bottom:0.4rem;">Engajamento</div>
-      <div style="font-size:0.92rem; color:#444; line-height:1.65;">Interações com os posts: curtidas, comentários, compartilhamentos, salvamentos e cliques gerais nos criativos.</div>
-    </div>
-
-    <div style="background:#F4F6FB; border-radius:12px; padding:1.25rem 1.5rem; border-left:3px solid #1A3CFF;">
-      <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#1A3CFF; margin-bottom:0.4rem;">Conjunto de Anúncios</div>
-      <div style="font-size:0.92rem; color:#444; line-height:1.65;">Grupo que define público, orçamento e posicionamento. Nesta campanha: Geo Primária (Alagoinhas), Geo Secundária (cidades vizinhas) e Personalizado (remarketing).</div>
-    </div>
-
-    <div style="background:#F4F6FB; border-radius:12px; padding:1.25rem 1.5rem; border-left:3px solid #1A3CFF;">
-      <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#1A3CFF; margin-bottom:0.4rem;">Criativo</div>
-      <div style="font-size:0.92rem; color:#444; line-height:1.65;">O conteúdo visual do anúncio (imagem, vídeo ou carrossel). Nesta campanha: Dark Card, Card Feed e Dark Carrossel.</div>
-    </div>
-
+  <div class="fade-in" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:1.5rem;">
+    <div style="background:#F4F6FB;border-radius:12px;padding:1.25rem 1.5rem;border-left:3px solid #1A3CFF;"><div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#1A3CFF;margin-bottom:0.4rem;">Impressões</div><div style="font-size:0.9rem;color:#444;line-height:1.65;">Número total de vezes que o anúncio foi exibido. Uma mesma pessoa pode gerar múltiplas impressões.</div></div>
+    <div style="background:#F4F6FB;border-radius:12px;padding:1.25rem 1.5rem;border-left:3px solid #1A3CFF;"><div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#1A3CFF;margin-bottom:0.4rem;">Conversão</div><div style="font-size:0.9rem;color:#444;line-height:1.65;">Preenchimento do formulário na LP /matriculavilla/ rastreado pelo Google Ads.</div></div>
+    <div style="background:#F4F6FB;border-radius:12px;padding:1.25rem 1.5rem;border-left:3px solid #1A3CFF;"><div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#1A3CFF;margin-bottom:0.4rem;">CPA</div><div style="font-size:0.9rem;color:#444;line-height:1.65;">Custo por Aquisição — investimento dividido pelo número de conversões. Principal KPI de eficiência do Google Ads.</div></div>
+    <div style="background:#F4F6FB;border-radius:12px;padding:1.25rem 1.5rem;border-left:3px solid #1A3CFF;"><div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#1A3CFF;margin-bottom:0.4rem;">ThruPlay</div><div style="font-size:0.9rem;color:#444;line-height:1.65;">Visualização de vídeo até o fim ou por pelo menos 15 segundos. Indica engajamento real com o conteúdo no Meta Ads.</div></div>
+    <div style="background:#F4F6FB;border-radius:12px;padding:1.25rem 1.5rem;border-left:3px solid #1A3CFF;"><div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#1A3CFF;margin-bottom:0.4rem;">CTR / Taxa de Interação</div><div style="font-size:0.9rem;color:#444;line-height:1.65;">Percentual de cliques em relação às impressões. No Google Ads foi 12,31% em maio — muito acima da média de mercado (2–5%).</div></div>
+    <div style="background:#F4F6FB;border-radius:12px;padding:1.25rem 1.5rem;border-left:3px solid #1A3CFF;"><div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#1A3CFF;margin-bottom:0.4rem;">CPV</div><div style="font-size:0.9rem;color:#444;line-height:1.65;">Custo por Visualização — valor pago por ThruPlay. Em maio foi R$ 0,18 no Meta Ads — custo muito eficiente para construção de audiência.</div></div>
+    <div style="background:#F4F6FB;border-radius:12px;padding:1.25rem 1.5rem;border-left:3px solid #1A3CFF;"><div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#1A3CFF;margin-bottom:0.4rem;">CPM</div><div style="font-size:0.9rem;color:#444;line-height:1.65;">Custo por Mil Impressões. Meta CPM foi R$ 7,99 em maio — 17× mais barato que o Google Ads, ideal para alcance em massa.</div></div>
+    <div style="background:#F4F6FB;border-radius:12px;padding:1.25rem 1.5rem;border-left:3px solid #1A3CFF;"><div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#1A3CFF;margin-bottom:0.4rem;">Performance Max</div><div style="font-size:0.9rem;color:#444;line-height:1.65;">Formato automatizado do Google Ads com machine learning — alcança o público em todos os canais Google (Search, Display, YouTube, Gmail, Maps) com um único orçamento.</div></div>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
 <footer class="footer">
-  <div class="footer-logo">
-    <img src="assets/logo-esquina.png" alt="Esquina" />
-  </div>
+  <div class="footer-logo"><img src="assets/logo-esquina.png" alt="Esquina" /></div>
   <p class="footer-text">
-    Relatório gerado por Esquina &middot; Agência de Performance &middot; Período 26/04–26/05/2026<br/>
-    Dados extraídos do Meta Ads Manager &middot; Campanha [PROVAX] | RECONHECIMENTO | CPM
+    Relatório gerado por Esquina &middot; Agência de Performance &middot; Período 01/05–31/05/2026<br/>
+    Dados: Meta Ads Manager &middot; Google Ads &middot; Google Analytics 4 &middot; Villa Global Education
   </p>
 </footer>
 
-<!-- ===== SCRIPTS ===== -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/charts.js"></script>
-
 <script>
   document.getElementById('navToggle').addEventListener('click', function() {
     document.getElementById('navLinks').classList.toggle('active');
   });
-
   window.addEventListener('scroll', function() {
-    const nav = document.getElementById('nav');
-    nav.style.borderBottomColor = window.scrollY > 60
-      ? 'rgba(0,0,0,0.12)'
-      : 'rgba(0,0,0,0.08)';
+    document.getElementById('nav').style.borderBottomColor = window.scrollY > 60 ? 'rgba(0,0,0,0.12)' : 'rgba(0,0,0,0.08)';
   });
-
-  // ===== BAR ANIMATIONS =====
   const barObserver = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
       if (!entry.isIntersecting) return;
       const el = entry.target;
-      // meta minimal bar
-      if (el.classList.contains('mm-fill')) {
-        setTimeout(function() {
-          el.style.width = '100%';
-          var dot = el.closest('.mm-track').querySelector('.mm-dot');
-          if (dot) dot.style.left = '100%';
-        }, 200);
-      }
-      // conjunto bars
       if (el.classList.contains('cb-fill')) {
-        const w = el.dataset.width || '0%';
-        setTimeout(function() { el.style.width = w; }, 200);
+        setTimeout(function() { el.style.width = el.dataset.width || '0%'; }, 200);
       }
       barObserver.unobserve(el);
     });
   }, { threshold: 0.3 });
-
-  document.querySelectorAll('.mm-fill, .cb-fill').forEach(function(el) {
-    barObserver.observe(el);
-  });
-
-  // ===== CARROSSEL =====
-  (function() {
-    const frame   = document.getElementById('carrosselAd');
-    if (!frame) return;
-    const track   = frame.querySelector('.acf-track');
-    const dots    = frame.querySelectorAll('.acf-dot');
-    const count   = document.getElementById('carrosselCount');
-    const total   = frame.querySelectorAll('.acf-slide').length;
-    let cur = 0;
-
-    function goTo(n) {
-      cur = (n + total) % total;
-      track.style.transform = 'translateX(-' + (cur * 100) + '%)';
-      dots.forEach(function(d, i) { d.classList.toggle('active', i === cur); });
-      if (count) count.textContent = (cur + 1) + ' / ' + total;
-    }
-
-    frame.querySelector('.acf-prev').addEventListener('click', function() { goTo(cur - 1); });
-    frame.querySelector('.acf-next').addEventListener('click', function() { goTo(cur + 1); });
-    dots.forEach(function(d, i) { d.addEventListener('click', function() { goTo(i); }); });
-
-    var touchX = 0;
-    frame.addEventListener('touchstart', function(e) { touchX = e.touches[0].clientX; }, {passive: true});
-    frame.addEventListener('touchend', function(e) {
-      var dx = e.changedTouches[0].clientX - touchX;
-      if (Math.abs(dx) > 40) goTo(dx < 0 ? cur + 1 : cur - 1);
-    }, {passive: true});
-  })();
+  document.querySelectorAll('.cb-fill').forEach(function(el) { barObserver.observe(el); });
 </script>
-
 </body>
 </html>
